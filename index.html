@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinboard Feed Lab</title>
+  <meta name="description" content="A browser playground for ranking a personalized image feed: candidates, filtering, weighted scoring and diversity re-ranking.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Pinboard Feed Lab</h1>
+      <p class="tagline">Build a personalized image feed step by step: gather candidates, filter out
+        what the user has seen, score with weighted rules, then re-rank for variety.
+        Inspired by problems in visual discovery and home feed ranking.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <aside class="controls" aria-label="Feed controls">
+      <section class="panel">
+        <h2>Sample user</h2>
+        <select id="user-select" aria-label="Sample user"></select>
+        <p id="user-summary" class="muted"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Interests</h2>
+        <div id="interest-list" class="check-list"></div>
+        <p id="extra-interests" class="muted"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Followed boards</h2>
+        <div id="board-list" class="check-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Rule weights</h2>
+        <div id="weight-list"></div>
+        <button id="reset-weights" type="button" class="link-button">Reset weights</button>
+      </section>
+
+      <section class="panel">
+        <h2>Diversity</h2>
+        <label class="check"><input type="checkbox" id="diversity-toggle" checked> Limit same-topic runs</label>
+        <label class="slider">
+          <span>Max same topic in a row <output id="max-run-value">2</output></span>
+          <input type="range" id="max-run" min="1" max="4" step="1" value="2">
+        </label>
+      </section>
+    </aside>
+
+    <section class="results" aria-label="Feed results">
+      <ol id="pipeline" class="pipeline" aria-label="Pipeline counts"></ol>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-view="feed" aria-selected="true">Feed</button>
+        <button type="button" role="tab" data-view="compare" aria-selected="false">Before / after diversity</button>
+      </div>
+      <div id="legend" class="legend"></div>
+      <div id="feed" class="feed"></div>
+      <div id="compare" class="compare" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/ssikder2/feed-ranking-playground">Built by Shams Sikder with Claude Code</a>
+      <span class="muted">· All pins, boards and users are made up.</span>
+    </div>
+  </footer>
+</body>
+</html>
